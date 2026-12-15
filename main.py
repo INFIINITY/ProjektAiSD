@@ -1,7 +1,11 @@
 import ctypes
+import os
+import sys
 import numpy as np
 
-biblioteka = ctypes.CDLL('./library.dll')
+# The library sits next to this script: library.dll on Windows, library.so elsewhere
+nazwa_biblioteki = 'library.dll' if sys.platform == 'win32' else 'library.so'
+biblioteka = ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)), nazwa_biblioteki))
 
 biblioteka.policz_rozklad.argtypes = [ctypes.POINTER(ctypes.c_uint32), ctypes.c_uint32]
 biblioteka.policz_rozklad.restype = ctypes.POINTER(ctypes.c_uint64)
